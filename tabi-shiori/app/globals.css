@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  /* Instagram 風グラデーションの基準色 */
+  --color-ig-purple: #833ab4;
+  --color-ig-pink: #e1306c;
+  --color-ig-orange: #f77737;
+  --color-ig-yellow: #fcaf45;
+
+  /* 本文テキスト（シニアの方でも読みやすい濃さ） */
+  --color-ink: #1f2430;
+  --color-ink-soft: #4a5160;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  /* iOS でスクロールが滑らかに */
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #fdf6f9;
+  color: var(--color-ink);
+  /* シニアの方も読めるよう本文は 17px を基準にする */
+  font-size: 17px;
+  line-height: 1.85;
+  letter-spacing: 0.01em;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN",
+    "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+}
+
+/* 画面全体のうっすらしたグラデーション背景 */
+.app-bg::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(60% 40% at 10% 0%, rgba(131, 58, 180, 0.16), transparent 70%),
+    radial-gradient(55% 35% at 95% 10%, rgba(225, 48, 108, 0.16), transparent 70%),
+    radial-gradient(70% 45% at 50% 100%, rgba(252, 175, 69, 0.2), transparent 70%);
+}
+
+/* タップ時のハイライトを自然に */
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
